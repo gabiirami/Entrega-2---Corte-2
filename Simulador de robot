@@ -1,0 +1,42 @@
+#include "robot_simulator.h"
+
+namespace robot_simulator {
+
+Robot::Robot(Direction dir, int x, int y) {
+    this->dir = dir;
+    this->x = x;
+    this->y = y;
+}
+
+Direction Robot::get_direction() const {
+    return dir;
+}
+
+std::pair<int,int> Robot::get_position() const {
+    return {x, y};
+}
+
+void Robot::turn_right() {
+    dir = Direction((dir + 1) % 4);
+}
+
+void Robot::turn_left() {
+    dir = Direction((dir + 3) % 4);
+}
+
+void Robot::advance() {
+    if (dir == NORTH) y++;
+    else if (dir == EAST) x++;
+    else if (dir == SOUTH) y--;
+    else if (dir == WEST) x--;
+}
+
+void Robot::execute_sequence(const std::string& instructions) {
+    for (char c : instructions) {
+        if (c == 'R') turn_right();
+        else if (c == 'L') turn_left();
+        else if (c == 'A') advance();
+    }
+}
+
+}
