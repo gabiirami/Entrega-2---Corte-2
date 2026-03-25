@@ -1,0 +1,44 @@
+#include "queen_attack.h"
+#include <stdexcept>
+#include <cmath>
+
+namespace queen_attack {
+
+chess_board::chess_board(std::pair<int,int> white,
+                         std::pair<int,int> black) {
+
+    if (white == black) {
+        throw std::domain_error("same position");
+    }
+
+    white_q = white;
+    black_q = black;
+}
+
+std::pair<int,int> chess_board::white() const {
+    return white_q;
+}
+
+std::pair<int,int> chess_board::black() const {
+    return black_q;
+}
+
+bool chess_board::can_attack() const {
+    int r1 = white_q.first;
+    int c1 = white_q.second;
+    int r2 = black_q.first;
+    int c2 = black_q.second;
+
+    // misma fila
+    if (r1 == r2) return true;
+
+    // misma columna
+    if (c1 == c2) return true;
+
+    // misma diagonal
+    if (abs(r1 - r2) == abs(c1 - c2)) return true;
+
+    return false;
+}
+
+}
